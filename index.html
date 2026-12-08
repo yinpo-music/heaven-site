@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heaven by Yinpo | 100M Streams</title>
+  <meta name="description" content="Take Heaven past 100 million streams on Spotify — with you. Edit with the official sound. The best ones get rewarded.">
+  <meta property="og:title" content="Heaven by Yinpo | 100M Streams">
+  <meta property="og:description" content="Take Heaven past 100 million streams on Spotify — with you.">
+  <meta property="og:image" content="https://heaven-yinpo.netlify.app/assets/heaven-official-visual.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://heaven-yinpo.netlify.app/assets/heaven-official-visual.jpg">
+  <link rel="icon" href="https://heaven-yinpo.netlify.app/assets/heaven-cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-top: #e8f2fa;
+      --sky-mid: #c5dced;
+      --sky-deep: #9ec5e0;
+      --cloud: #f7fbfd;
+      --text: #1a2a3a;
+      --muted: #5a7390;
+      --heaven: #60a5fa;
+      --yinpo: #3A5A7A;
+      --card: rgba(255, 255, 255, 0.72);
+      --border: rgba(58, 90, 122, 0.12);
+      --fill: #60a5fa;
+      --fill-soft: rgba(96, 165, 250, 0.35);
+      --spot: #1db954;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% -10%, #ffffff 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 80% 30%, rgba(96,165,250,0.25) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 15% 70%, rgba(158,197,224,0.4) 0%, transparent 50%),
+        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-deep) 100%);
+      overflow-x: hidden;
+    }
+    .cloud-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 900'%3E%3Cpath fill='%23ffffff99' d='M0 520 Q180 460 360 510 T720 490 T1080 530 T1400 500 V900 H0 Z'/%3E%3Cpath fill='%23ffffff66' d='M0 620 Q220 570 440 640 T880 600 T1400 650 V900 H0 Z'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: bottom;
+      opacity: 0.85;
+      animation: drift 40s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-18px); }
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 0;
+    }
+
+    /* Hero — clickable Spotify cover + plain title */
+    .hero { text-align: center; padding: 1rem 0 3rem; }
+    .cover-link {
+      display: block;
+      width: 140px;
+      margin: 0 auto 1.75rem;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .cover-link:hover { transform: translateY(-3px); }
+    .cover-link:focus-visible { outline: 2px solid var(--heaven); outline-offset: 4px; }
+    .cover {
+      width: 140px; height: 140px;
+      border-radius: 18px;
+      object-fit: cover;
+      box-shadow: 0 20px 50px rgba(58,90,122,0.25), 0 0 0 1px rgba(255,255,255,0.6);
+      display: block;
+    }
+    h1.heaven {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(4.2rem, 14vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      color: var(--heaven);
+      margin-bottom: 0.35rem;
+    }
+    .by {
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--yinpo);
+      letter-spacing: 0.04em;
+      margin-bottom: 1.6rem;
+    }
+    .pitch {
+      font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+      color: var(--text);
+      max-width: 34em;
+      margin: 0 auto 2rem;
+      font-weight: 400;
+    }
+    .pitch strong { color: var(--yinpo); font-weight: 600; }
+    /* Official visual — standalone, below contest */
+    .official-visual {
+      max-width: 560px;
+      margin: 0 auto 3.5rem;
+    }
+    .official-visual-title { margin-bottom: 1.25rem; }
+    .official-visual-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      border-radius: 28px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .official-visual-link:hover {
+      transform: translateY(-3px);
+    }
+    .official-visual-link:focus-visible {
+      outline: 2px solid var(--heaven);
+      outline-offset: 4px;
+    }
+    .official-visual img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 28px;
+      box-shadow: 0 28px 64px rgba(6, 4, 2, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.35);
+    }
+    @media (max-width: 520px) {
+      .cover-link, .cover { width: 112px; height: 112px; }
+      .official-visual img { border-radius: 22px; }
+    }
+    .ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.55rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-spotify {
+      background: var(--spot);
+      color: #04150a;
+      box-shadow: 0 8px 24px rgba(29,185,84,0.3);
+    }
+    .btn-spotify:hover { box-shadow: 0 12px 30px rgba(29,185,84,0.4); }
+    .btn-yt {
+      background: #FF0839;
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(255, 8, 57, 0.32);
+    }
+    .btn-yt:hover { box-shadow: 0 12px 30px rgba(255, 8, 57, 0.42); }
+    .btn-tiktok {
+      background: var(--yinpo);
+      color: #f7fbfd;
+      box-shadow: 0 8px 24px rgba(58,90,122,0.28);
+    }
+    .btn-tiktok:hover { box-shadow: 0 12px 30px rgba(58,90,122,0.38); }
+
+    /* Chart */
+    section {
+      margin: 0 auto 3.5rem;
+    }
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 1.75rem 1.5rem 1.5rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 48px rgba(58,90,122,0.1);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .chart-card:focus-visible {
+      outline: 2px solid var(--heaven);
+      outline-offset: 3px;
+    }
+    .chart-head {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 0.5rem;
+      pointer-events: none;
+    }
+    .chart-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .stream-readout {
+      text-align: center;
+      pointer-events: none;
+      margin-bottom: 0.5rem;
+    }
+    .stream-num {
+      font-size: clamp(2.4rem, 7vw, 3.4rem);
+      font-weight: 600;
+      color: var(--heaven);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .stream-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .stream-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      opacity: 0.85;
+      margin-top: 0.15rem;
+    }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(200px, 36vw, 280px);
+    }
+    #growthChart {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #particleLayer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .milestones {
+      position: relative;
+      height: 1.15em;
+      margin-top: 0.4rem;
+      padding: 0;
+      font-size: 0.72rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .milestones span {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .milestones span:nth-child(1) { left: 0%; transform: translateX(0); }
+    .milestones span:nth-child(2) { left: 33.333%; }
+    .milestones span:nth-child(3) { left: 66.666%; }
+    .milestones span:nth-child(4) { left: 100%; transform: translateX(-100%); }
+
+    /* Contest */
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      text-align: center;
+      color: var(--yinpo);
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 32em;
+      margin: 0 auto 1.75rem;
+      font-size: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.4rem 1.35rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(96,165,250,0.45);
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--heaven);
+      margin-bottom: 0.45rem;
+      font-weight: 600;
+    }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .contest-cta {
+      text-align: center;
+      margin-top: 1.75rem;
+    }
+    .rule-banner {
+      margin-top: 1.25rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--yinpo);
+      background: rgba(255,255,255,0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 1.1rem;
+    }
+
+    /* Listen */
+    .listen {
+      text-align: center;
+      padding-bottom: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem 3rem;
+      color: var(--yinpo);
+      position: relative;
+      z-index: 1;
+    }
+    footer .line1 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+    footer .line2 {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 520px) {
+      .wrap { padding-top: 2.25rem; }
+      .chart-card { padding: 1.35rem 1rem 1.15rem; border-radius: 22px; }
+      .milestones { font-size: 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cloud-layer" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="hero">
+      <a class="cover-link" href="https://open.spotify.com/track/76YJ0l7L6kbLUR8pX77Mb4" target="_blank" rel="noopener" aria-label="Listen to Heaven on Spotify">
+        <img class="cover" src="https://heaven-yinpo.netlify.app/assets/heaven-cover.jpg" width="140" height="140" alt="Heaven cover art">
+      </a>
+      <h1 class="heaven">Heaven</h1>
+      <p class="by">by Yinpo</p>
+      <p class="pitch">
+        Take <strong>Heaven</strong> past <strong>100 million</strong> streams on Spotify — with you.
+        Your edits help it fly, and the best ones get rewarded.
+      </p>
+      <div class="ctas hero-ctas">
+        <a class="btn btn-spotify" href="https://open.spotify.com/track/76YJ0l7L6kbLUR8pX77Mb4" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          Listen on Spotify
+        </a>
+        <a class="btn btn-yt" href="https://youtu.be/TkIZiCRzNrE?t=14" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          Listen on YouTube
+        </a>
+      </div>
+    </header>
+
+    <section aria-label="Heaven stream chart">
+      <div class="chart-card" id="chartCard" role="button" tabindex="0" aria-label="Heaven chart. Tap to grow. Preview resets on refresh.">
+        <div class="chart-head">
+          <span class="chart-hint">tap to grow</span>
+        </div>
+        <div class="stream-readout">
+          <div class="stream-num" id="streamNum">116</div>
+          <div class="stream-label">streams toward 100,000,000</div>
+          <div class="stream-note">live baseline 116 · late Oct 2026 · Spotify for Artists · preview only</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="growthChart"></canvas>
+          <canvas id="particleLayer"></canvas>
+        </div>
+        <div class="milestones" aria-hidden="true">
+          <span>0</span>
+          <span>1M</span>
+          <span>10M</span>
+          <span>100M</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="contest-heading">
+      <h2 class="section-title" id="contest-heading">Editors' Contest</h2>
+      <p class="section-sub">Create viral edits with the official sound. Help Heaven fly — the best ones get featured and rewarded.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Official Sound Only</h3>
+          <p>Link the official Heaven sound on TikTok. That's how plays convert to Spotify streams.</p>
+        </div>
+        <div class="card">
+          <h3>Get Rewarded</h3>
+          <p>Top edits get featured, boosted, and bonus support. Quality + virality wins.</p>
+        </div>
+        <div class="card">
+          <h3>Create Viral Edits</h3>
+          <p>Cinematic cuts, transitions, story clips. Hook early. 8–15 seconds hits hard.</p>
+        </div>
+      </div>
+      <div class="contest-cta">
+        <a class="btn btn-tiktok" href="https://www.tiktok.com/t/ZT9y6k7nBHGEU-YTfxg/" target="_blank" rel="noopener">
+          Start Creating · Official Sound
+        </a>
+        <p class="rule-banner">Rule: use the <strong>official Heaven sound</strong>.</p>
+      </div>
+    </section>
+
+    <section class="official-visual" aria-labelledby="visual-heading">
+      <h2 class="section-title official-visual-title" id="visual-heading">Official Visual</h2>
+      <a class="official-visual-link" href="https://www.tiktok.com/t/ZTfsMY3fT/" target="_blank" rel="noopener" aria-label="Watch Heaven official visual on TikTok">
+        <img src="https://heaven-yinpo.netlify.app/assets/heaven-official-visual.jpg" width="1080" height="1919" loading="lazy" alt="Heaven official visual — fishbowl character under the crystal arch">
+      </a>
+    </section>
+  </div>
+
+  <footer>
+    <p class="line1">🌅 May you more wonderful</p>
+    <p class="line2">🌊 Stillwater presents</p>
+  </footer>
+
+  <script>
+  (function () {
+    const BASE_STREAMS = 116;
+    const TARGET = 100_000_000;
+    /* Milestone fractions: 0, 1/3, 2/3, end — soft overhang past 100M. */
+    const X_1M = 1 / 3;
+    const X_10M = 2 / 3;
+    const X_100M = 0.94;
+    const X_END = 1.0;
+
+    const chartCanvas = document.getElementById('growthChart');
+    const particleCanvas = document.getElementById('particleLayer');
+    const card = document.getElementById('chartCard');
+    const streamNumEl = document.getElementById('streamNum');
+
+    /* 0..1 aspirational climb toward 100M; never persisted — refresh resets to live baseline. */
+    let playProgress = 0;
+    let displayStreams = BASE_STREAMS;
+    let particles = [];
+    let raf = 0;
+
+    function streamsToX(s) {
+      /* Piecewise log map onto 0 / 1M / 10M / 100M; past 100M into soft extension. */
+      if (s <= 0) return 0;
+      if (s <= BASE_STREAMS) return (s / BASE_STREAMS) * 0.02;
+      if (s > TARGET) {
+        /* Soft overhang: 100M is the main endpoint; curve keeps going ("just the beginning"). */
+        const over = Math.min(1, (s - TARGET) / (TARGET * 0.15));
+        return X_100M + over * (X_END - X_100M);
+      }
+      if (s === TARGET) return X_100M;
+      const log = Math.log10;
+      if (s < 1e6) {
+        const t = (log(s) - log(BASE_STREAMS)) / (log(1e6) - log(BASE_STREAMS));
+        return 0.02 + t * (X_1M - 0.02);
+      }
+      if (s < 1e7) {
+        const t = (log(s) - 6) / 1;
+        return X_1M + t * (X_10M - X_1M);
+      }
+      const t = (log(s) - 7) / 1;
+      return X_10M + t * (X_100M - X_10M);
+    }
+
+    function curveY(t, w, h) {
+      /* Gentle climb through most of the axis, then steep rocket past ~85% (through 100M into overhang). */
+      const padT = h * 0.06;
+      const padB = h * 0.16;
+      const usable = h - padT - padB;
+      const kick = 0.85; /* visual width where the late arc steepens */
+      let rise;
+      if (t <= kick) {
+        /* Reach ~58% of height by the kick point — still climbing, not flattened */
+        const u = t / kick;
+        rise = 0.58 * Math.pow(u, 1.05);
+      } else {
+        /* Sharply upward into the soft overhang ("just the beginning") */
+        const u = (t - kick) / (1 - kick);
+        rise = 0.58 + 0.42 * (1 - Math.pow(1 - u, 3.4));
+      }
+      return padT + usable * (1 - Math.min(1, rise));
+    }
+
+    function progressFraction() {
+      /* 0→1 maps baseline→100M; >1 continues into the soft extension past 100M. */
+      const streams = BASE_STREAMS + playProgress * (TARGET - BASE_STREAMS);
+      return Math.min(X_END, streamsToX(streams));
+    }
+
+    function resizeCanvases() {
+      const wrap = chartCanvas.parentElement;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      [chartCanvas, particleCanvas].forEach((c) => {
+        c.width = Math.round(w * dpr);
+        c.height = Math.round(h * dpr);
+        c.style.width = w + 'px';
+        c.style.height = h + 'px';
+        c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+      });
+      drawChart();
+    }
+
+    function drawChart() {
+      const ctx = chartCanvas.getContext('2d');
+      const w = chartCanvas.clientWidth;
+      const h = chartCanvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const prog = progressFraction();
+
+      /* Soft extension (past 100M) — semi-transparent full curve */
+      ctx.beginPath();
+      ctx.moveTo(0, curveY(0, w, h));
+      for (let i = 1; i <= 80; i++) {
+        const t = i / 80;
+        ctx.lineTo(t * w, curveY(t, w, h));
+      }
+      ctx.strokeStyle = 'rgba(58,90,122,0.12)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 6]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      /* Filled area under curve up to progress */
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, curveY(0, w, h));
+      const steps = Math.max(20, Math.floor(prog * 80));
+      for (let i = 1; i <= steps; i++) {
+        const t = (i / steps) * prog;
+        ctx.lineTo(t * w, curveY(t, w, h));
+      }
+      ctx.lineTo(prog * w, h);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, 'rgba(96,165,250,0.55)');
+      grad.addColorStop(1, 'rgba(96,165,250,0.08)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      /* Main solid curve to 100M, then faint overhang */
+      ctx.beginPath();
+      ctx.moveTo(0, curveY(0, w, h));
+      for (let i = 1; i <= 70; i++) {
+        const t = (i / 70) * X_100M;
+        ctx.lineTo(t * w, curveY(t, w, h));
+      }
+      ctx.strokeStyle = '#60a5fa';
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      /* Overhang past 100M */
+      ctx.beginPath();
+      ctx.moveTo(X_100M * w, curveY(X_100M, w, h));
+      for (let i = 1; i <= 20; i++) {
+        const t = X_100M + (i / 20) * (X_END - X_100M);
+        ctx.lineTo(t * w, curveY(t, w, h));
+      }
+      ctx.strokeStyle = 'rgba(96,165,250,0.35)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      /* Milestone ticks */
+      [[X_1M, '1M'], [X_10M, '10M'], [X_100M, '100M']].forEach(([tx]) => {
+        const x = tx * w;
+        const y = curveY(tx, w, h);
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#3A5A7A';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(x, y + 6);
+        ctx.lineTo(x, h - 4);
+        ctx.strokeStyle = 'rgba(58,90,122,0.15)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+
+      /* Progress head */
+      const px = prog * w;
+      const py = curveY(prog, w, h);
+      ctx.beginPath();
+      ctx.arc(px, py, 7, 0, Math.PI * 2);
+      ctx.fillStyle = '#60a5fa';
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+
+    function spawnParticles(count) {
+      const w = particleCanvas.clientWidth;
+      const h = particleCanvas.clientHeight;
+      const prog = progressFraction();
+      const targetX = prog * w * (0.3 + Math.random() * 0.5);
+      const targetY = curveY(prog * (0.4 + Math.random() * 0.5), w, h) + (Math.random() * h * 0.15);
+
+      for (let i = 0; i < count; i++) {
+        /* Spawn FROM OUTSIDE the filled region — edges / top / corners */
+        const edge = Math.floor(Math.random() * 4);
+        let x, y;
+        if (edge === 0) { x = -10 - Math.random() * 40; y = Math.random() * h; }
+        else if (edge === 1) { x = w + 10 + Math.random() * 40; y = Math.random() * h; }
+        else if (edge === 2) { x = Math.random() * w; y = -10 - Math.random() * 30; }
+        else { x = Math.random() * w; y = h + 10 + Math.random() * 30; }
+
+        const tx = targetX + (Math.random() - 0.5) * 40;
+        const ty = Math.min(h - 8, targetY + Math.random() * 30);
+        particles.push({
+          x, y, tx, ty,
+          life: 0,
+          maxLife: 35 + Math.random() * 25,
+          r: 2 + Math.random() * 3,
+          hue: 200 + Math.random() * 30
+        });
+      }
+      if (!raf) raf = requestAnimationFrame(tickParticles);
+    }
+
+    function tickParticles() {
+      const ctx = particleCanvas.getContext('2d');
+      const w = particleCanvas.clientWidth;
+      const h = particleCanvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      particles = particles.filter((p) => {
+        p.life++;
+        const t = Math.min(1, p.life / p.maxLife);
+        const ease = 1 - Math.pow(1 - t, 3);
+        const x = p.x + (p.tx - p.x) * ease;
+        const y = p.y + (p.ty - p.y) * ease;
+        const alpha = t < 0.7 ? 0.9 : 0.9 * (1 - (t - 0.7) / 0.3);
+        ctx.beginPath();
+        ctx.arc(x, y, p.r * (1 - t * 0.3), 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${p.hue}, 85%, 62%, ${alpha})`;
+        ctx.fill();
+        return t < 1;
+      });
+
+      if (particles.length) {
+        raf = requestAnimationFrame(tickParticles);
+      } else {
+        raf = 0;
+        ctx.clearRect(0, 0, w, h);
+      }
+    }
+
+    function formatStreams(n) {
+      if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 1 : 2).replace(/\.0$/, '') + 'M';
+      if (n >= 1000) return Math.round(n).toLocaleString('en-US');
+      return String(Math.round(n));
+    }
+
+    function onEngage() {
+      /* Each tap adds ~0.5%–2% of the main path (baseline→100M). Can pass 100M into soft extension. */
+      const add = 0.005 + Math.random() * 0.015;
+      const MAX_PROGRESS = 1.15; /* ~15% past 100M fills the overhang ("just the beginning") */
+      playProgress = Math.min(MAX_PROGRESS, playProgress + add);
+      displayStreams = Math.round(BASE_STREAMS + playProgress * (TARGET - BASE_STREAMS));
+      streamNumEl.textContent = formatStreams(displayStreams);
+      spawnParticles(10 + Math.floor(Math.random() * 8));
+      drawChart();
+    }
+
+    card.addEventListener('click', onEngage);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onEngage();
+      }
+    });
+
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+  })();
+  </script>
+</body>
+</html>
