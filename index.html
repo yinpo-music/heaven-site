@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://heaven-yinpo.netlify.app/assets/heaven-official-visual.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://heaven-yinpo.netlify.app/assets/heaven-official-visual.jpg">
-  <link rel="icon" href="https://heaven-yinpo.netlify.app/assets/heaven-cover.jpg">
+  <link rel="icon" href="assets/heaven-cover.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
@@ -362,7 +362,7 @@
   <div class="wrap">
     <header class="hero">
       <a class="cover-link" href="https://open.spotify.com/track/76YJ0l7L6kbLUR8pX77Mb4" target="_blank" rel="noopener" aria-label="Listen to Heaven on Spotify">
-        <img class="cover" src="https://heaven-yinpo.netlify.app/assets/heaven-cover.jpg" width="140" height="140" alt="Heaven cover art">
+        <img class="cover" src="assets/heaven-cover.jpg" width="140" height="140" alt="Heaven cover art">
       </a>
       <h1 class="heaven">Heaven</h1>
       <p class="by">by Yinpo</p>
@@ -433,7 +433,7 @@
     <section class="official-visual" aria-labelledby="visual-heading">
       <h2 class="section-title official-visual-title" id="visual-heading">Official Visual</h2>
       <a class="official-visual-link" href="https://www.tiktok.com/t/ZTfsMY3fT/" target="_blank" rel="noopener" aria-label="Watch Heaven official visual on TikTok">
-        <img src="https://heaven-yinpo.netlify.app/assets/heaven-official-visual.jpg" width="1080" height="1919" loading="lazy" alt="Heaven official visual — fishbowl character under the crystal arch">
+        <img src="assets/heaven-official-visual.jpg" width="1080" height="1919" loading="lazy" alt="Heaven official visual — fishbowl character under the crystal arch">
       </a>
     </section>
   </div>
@@ -488,22 +488,14 @@
     }
 
     function curveY(t, w, h) {
-      /* Gentle climb through most of the axis, then steep rocket past ~85% (through 100M into overhang). */
+      /* Yinpo pick 2026-12-07: pure C∞ exp ease-in k=1.65 (first preview). No kick, no Viso blend. */
       const padT = h * 0.06;
       const padB = h * 0.16;
       const usable = h - padT - padB;
-      const kick = 0.85; /* visual width where the late arc steepens */
-      let rise;
-      if (t <= kick) {
-        /* Reach ~58% of height by the kick point — still climbing, not flattened */
-        const u = t / kick;
-        rise = 0.58 * Math.pow(u, 1.05);
-      } else {
-        /* Sharply upward into the soft overhang ("just the beginning") */
-        const u = (t - kick) / (1 - kick);
-        rise = 0.58 + 0.42 * (1 - Math.pow(1 - u, 3.4));
-      }
-      return padT + usable * (1 - Math.min(1, rise));
+      const tt = Math.max(0, Math.min(1, t));
+      const k = 1.65;
+      const rise = (Math.exp(k * tt) - 1) / (Math.exp(k) - 1);
+      return padT + usable * (1 - rise);
     }
 
     function progressFraction() {
@@ -535,20 +527,20 @@
 
       const prog = progressFraction();
 
-      /* Soft extension (past 100M) — semi-transparent full curve */
+      /* Ghost full curve — low alpha, don't steal the main stroke (Viso) */
       ctx.beginPath();
       ctx.moveTo(0, curveY(0, w, h));
-      for (let i = 1; i <= 80; i++) {
-        const t = i / 80;
+      for (let i = 1; i <= 160; i++) {
+        const t = i / 160;
         ctx.lineTo(t * w, curveY(t, w, h));
       }
-      ctx.strokeStyle = 'rgba(58,90,122,0.12)';
+      ctx.strokeStyle = 'rgba(58,90,122,0.08)';
       ctx.lineWidth = 2;
       ctx.setLineDash([4, 6]);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      /* Filled area under curve up to progress */
+      /* Filled area under curve up to progress — airier Heaven blue (Viso) */
       ctx.beginPath();
       ctx.moveTo(0, h);
       ctx.lineTo(0, curveY(0, w, h));
@@ -560,55 +552,50 @@
       ctx.lineTo(prog * w, h);
       ctx.closePath();
       const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, 'rgba(96,165,250,0.55)');
-      grad.addColorStop(1, 'rgba(96,165,250,0.08)');
+      grad.addColorStop(0, 'rgba(96,165,250,0.35)');
+      grad.addColorStop(1, 'rgba(96,165,250,0.06)');
       ctx.fillStyle = grad;
       ctx.fill();
 
-      /* Main solid curve to 100M, then faint overhang */
+      /* Main curve to 100M — ≥160 samples, round join (Teco) */
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(0, curveY(0, w, h));
-      for (let i = 1; i <= 70; i++) {
-        const t = (i / 70) * X_100M;
+      for (let i = 1; i <= 160; i++) {
+        const t = (i / 160) * X_100M;
         ctx.lineTo(t * w, curveY(t, w, h));
       }
       ctx.strokeStyle = '#60a5fa';
-      ctx.lineWidth = 2.5;
-      ctx.lineJoin = 'round';
+      ctx.lineWidth = 2.85;
       ctx.stroke();
 
-      /* Overhang past 100M */
+      /* Soft overhang continues same curve — micro-rise, no flat shelf */
       ctx.beginPath();
       ctx.moveTo(X_100M * w, curveY(X_100M, w, h));
-      for (let i = 1; i <= 20; i++) {
-        const t = X_100M + (i / 20) * (X_END - X_100M);
+      for (let i = 1; i <= 48; i++) {
+        const t = X_100M + (i / 48) * (X_END - X_100M);
         ctx.lineTo(t * w, curveY(t, w, h));
       }
-      ctx.strokeStyle = 'rgba(96,165,250,0.35)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(96,165,250,0.4)';
+      ctx.lineWidth = 2.1;
       ctx.stroke();
 
-      /* Milestone ticks */
+      /* Milestone dots only — no vertical ticks (Viso: ticks = polyline feel) */
       [[X_1M, '1M'], [X_10M, '10M'], [X_100M, '100M']].forEach(([tx]) => {
         const x = tx * w;
         const y = curveY(tx, w, h);
         ctx.beginPath();
-        ctx.arc(x, y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#3A5A7A';
+        ctx.arc(x, y, 2.75, 0, Math.PI * 2);
+        ctx.fillStyle = '#7BA3C4';
         ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(x, y + 6);
-        ctx.lineTo(x, h - 4);
-        ctx.strokeStyle = 'rgba(58,90,122,0.15)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
       });
 
-      /* Progress head */
+      /* Progress head — still the hero */
       const px = prog * w;
       const py = curveY(prog, w, h);
       ctx.beginPath();
-      ctx.arc(px, py, 7, 0, Math.PI * 2);
+      ctx.arc(px, py, 6.5, 0, Math.PI * 2);
       ctx.fillStyle = '#60a5fa';
       ctx.fill();
       ctx.strokeStyle = '#fff';

@@ -40,9 +40,9 @@ Site content and assets © Yinpo / 🌊 Stillwater. Code in this repo may be vie
 
 ## Assets
 
-Hero and cover images are referenced from the live Netlify deployment so browsing this repo always shows the campaign art:
+Cover and official visual are committed in this repo. `index.html` loads them with relative paths, so a clone shows the art without the live host:
 
-- https://heaven-yinpo.netlify.app/assets/heaven-cover.jpg
-- https://heaven-yinpo.netlify.app/assets/heaven-official-visual.jpg
+- `assets/heaven-cover.jpg`
+- `assets/heaven-official-visual.jpg`
 
-See `assets/README.md`. Binary jpgs can be added under `assets/` later without affecting the live Drop deploy.
+Open Graph and Twitter card images still point at the live Netlify URLs so link previews keep a public absolute image. Adding these files does not change the live Drop/CLI deploy.
