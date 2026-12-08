@@ -1,10 +1,8 @@
 # Assets
 
-Campaign images for the Heaven landing page.
+Campaign images committed with the site:
 
-Canonical copies are also served from the live site:
+- `heaven-cover.jpg` — cover art (favicon and hero)
+- `heaven-official-visual.jpg` — official visual
 
-- https://heaven-yinpo.netlify.app/assets/heaven-cover.jpg
-- https://heaven-yinpo.netlify.app/assets/heaven-official-visual.jpg
-
-`index.html` currently references those live URLs so the page works when browsing this repository. Binary masters can be added here when the Cursor GitHub connection can push media.
+`index.html` references them as `assets/heaven-cover.jpg` and `assets/heaven-official-visual.jpg`, so a clone renders the art from these files.
